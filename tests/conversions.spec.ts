@@ -190,7 +190,7 @@ test('bounds polling for a conversion that stays queued', async ({ page }) => {
 
   await submit(page);
   await expect.poll(() => statusChecks).toBe(1);
-  await page.clock.fastForward(120_000);
+  await page.clock.fastForward(240_000);
   await expect(page.getByRole('main').getByRole('alert')).toHaveText('Conversion status checks timed out.');
   await expect(page.getByRole('button', { name: 'Resume status checks' })).toBeEnabled();
   const finalChecks = statusChecks;

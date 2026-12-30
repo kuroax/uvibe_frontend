@@ -10,7 +10,7 @@ import {
 import styles from './conversion-form.module.css';
 
 const pollIntervalMs = 1_000;
-const pollTimeoutMs = 120_000;
+const pollTimeoutMs = 240_000;
 
 const statusMessages: Record<ConversionStatus['state'], string> = {
   queued: 'Conversion queued.',
@@ -104,7 +104,7 @@ export function ConversionForm() {
       }
 
       if (!canResume && httpStatus === 409) attempt.current = null;
-      setStatus(undefined);
+      if (!deadline.signal.aborted) setStatus(undefined);
       setError({ message, canResume });
     } finally {
       window.clearTimeout(deadlineTimer);
